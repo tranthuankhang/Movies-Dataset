@@ -22,12 +22,12 @@ Số bản ghi, cột và dung lượng được kiểm tra trực tiếp trên 
 
 ## 2. Tải dữ liệu
 
-**CSV có dung lượng lớn hơn 100 MB nên không được lưu trực tiếp trong repository này.** Nhóm cung cấp file qua Google Drive. Khi clone repo, cần tải CSV riêng trước khi chạy notebook.
+**CSV có dung lượng lớn hơn 100 MB nên không được lưu trực tiếp trong repository này.** Nhóm cung cấp file qua Google Drive. Để chạy các notebook đọc dữ liệu gốc, tải CSV riêng sau khi clone repo.
 
 - **[Tải CSV từ Google Drive](https://drive.google.com/file/d/1g1Wy1l1x1INs0JDn8SZuHJy1GsFj5O8D/view?usp=sharing)** — bản dữ liệu nhóm tải ngày **05/11/2026** để thực hiện đồ án.
 - **[Trang nguồn trên Kaggle](https://www.kaggle.com/datasets/ggtejas/tmdb-imdb-merged-movies-dataset/data)** — mô tả dataset, nguồn gốc và giấy phép.
 
-Tải file về, đặt trong `data/raw/` và giữ tên `TMDB  IMDB Movies Dataset.csv`. Nếu tên file tải về khác, đổi tên cho khớp hoặc sửa đường dẫn khi đọc dữ liệu. Dữ liệu trong `data/raw/` và `data/processed/` được Git ignore; chỉ các file `.gitkeep` được theo dõi để giữ cấu trúc thư mục. Giữ nguyên dữ liệu gốc trong `data/raw/`, lưu dữ liệu đã xử lý vào `data/processed/`.
+Tải file về, đặt trong `data/raw/` và giữ tên `TMDB  IMDB Movies Dataset.csv`. Nếu tên file tải về khác, đổi tên cho khớp hoặc sửa đường dẫn khi đọc dữ liệu. Git bỏ qua CSV gốc trong `data/raw/`. Bảy CSV đã xử lý trong `data/processed/` được lưu cùng repository. Sau khi clone, có thể chạy trực tiếp notebook 03 với các tập Q2 này.
 
 Ví dụ khi chạy từ thư mục gốc repository:
 
@@ -129,7 +129,7 @@ MoviesDataset/
 ├── data/
 │   ├── raw/
 │   │   └── TMDB  IMDB Movies Dataset.csv  # tải riêng, không commit
-│   └── processed/                       # dữ liệu sau xử lý, không commit
+│   └── processed/                       # các CSV đã xử lý cho Q1–Q4
 ├── src/                                 # các hàm Python dùng chung
 │   └── __init__.py
 ├── notebooks/
