@@ -89,16 +89,25 @@ Chủ đề phim ảnh gần gũi và có nhiều câu hỏi thực tế để k
 
 README giới thiệu dữ liệu và định hướng. Bốn câu hỏi đã được chốt trong [QUESTIONS.md](doc/QUESTIONS.md). [Notebook 01](notebooks/01_collection_exploration.ipynb) khám phá raw và các mẫu phục vụ từng câu hỏi.
 
-## 6. Câu hỏi phân tích dự kiến
+## 6. Câu hỏi phân tích và kết quả chính
 
-| Câu hỏi | Ý nghĩa và hướng thực hiện |
-| --- | --- |
-| Q1. IMDb và TMDB chấm điểm lệch nhau như thế nào? | Khang phụ trách. So sánh cặp điểm, xét thể loại và độ nhạy theo ngưỡng lượt chấm. |
-| Q2. Nhìn hồ sơ phim, đoán khán giả IMDb chấm mấy điểm? | Khang phụ trách, dùng ML. Dự đoán từ thể loại, thời lượng, ngôn ngữ gốc và năm phát hành, với cách chia tập theo thời gian. |
-| Q3. Phim có ngày càng dài hơn không? | Khánh phụ trách. So sánh thời lượng qua các giai đoạn, kiểm tra trong các nhóm thể loại và ngôn ngữ. |
-| Q4. Cùng mức ngân sách, thể loại phim nào thường có doanh thu cao hơn? | Khánh phụ trách. So sánh các nhóm có ngân sách, giai đoạn tương đồng sau khi xác minh thông tin tài chính của nguồn. |
+| Câu hỏi | Phụ trách & hướng thực hiện | Kết quả chính |
+| --- | --- | --- |
+| Q1. IMDb và TMDB chấm điểm lệch nhau như thế nào? | **Trần Thuận Khang** (Non-ML: D3, D4, D5, D6). So sánh cặp điểm trên 77.674 phim (≥ 10 lượt/bên), xét 19 thể loại, bootstrap 95% và kiểm tra độ bền ở ngưỡng 100 lượt. | IMDb cao hơn ở **55,27%** số phim; hai điểm lệch trung bình **0,53 điểm** (giảm còn **0,37 điểm** ở ngưỡng 100 lượt). IMDb thường cao hơn ở phim tài liệu (−0,269), còn TMDB cao hơn ở phim kinh dị (+0,337). |
+| Q2. Nhìn hồ sơ phim, đoán khán giả IMDb chấm mấy điểm? | **Trần Thuận Khang** (ML). Dự đoán `averageRating` từ thể loại, thời lượng, ngôn ngữ gốc và năm phát hành; chia tập theo thời gian (`<2016` / `2016–2019` / `2020–2024`). | Trên 43.911 phim test, **Random Forest** đạt **MAE 0,883 điểm** (giảm **19,7%** so với baseline trung vị 1,099; 66,2% dự đoán lệch ≤ 1 điểm). Thể loại và thời lượng là hai đặc trưng đóng góp nhiều nhất; mô hình kéo các phim điểm cực cao/thấp về giữa. |
+| Q3. Phim có ngày càng dài hơn không? | **Mai Đăng Khánh** (Non-ML: D2, D4, D5, D6). Theo dõi thời lượng trung vị 1990–2024 trên 209.322 tác phẩm, kiểm soát theo thể loại và ngôn ngữ, bootstrap 95% và kiểm tra mốc ≥ 60 phút. | Trung vị giảm từ **91 phút** (1990–1999) xuống **86 phút** (2010–2019) rồi lên **88 phút** (2020–2024) — chênh **−3 phút** (95% CI: `[−4; −3]`). **13/19 thể loại** giảm; ngược lại phim tài liệu tăng **+20 phút** (60 → 80 phút) và phim tiếng Nhật tăng **+15,5 phút**. |
+| Q4. Cùng mức ngân sách, thể loại phim nào thường có doanh thu cao hơn? | **Mai Đăng Khánh** (Non-ML: D4, D5, D6). So doanh thu trung vị theo 3 mức ngân sách trong 4 giai đoạn trên 8.049 tác phẩm, bootstrap 95% so với *Drama* và thử đổi cách chia/lọc cực trị. | Với ngân sách **cao**, *Adventure* là thể loại duy nhất vào top 3 ở cả 4 giai đoạn (giai đoạn 2010–2019: *Sci-Fi* 286,15 triệu, *Adventure* 268,43 triệu đơn vị CSV). Ở mức **vừa**, *Horror* dẫn đầu từ 2010 trở đi. Lưu ý: mẫu chỉ chiếm 1,81% CSV và 72,68% là phim tiếng Anh. |
 
-Động cơ, phạm vi dữ liệu, tiêu chí D và giới hạn của từng câu được ghi trong [QUESTIONS.md](doc/QUESTIONS.md). Nhóm có **3 câu non-ML và 1 câu ML**, mỗi người phụ trách **2 câu**. Các câu non-ML dự kiến sử dụng D2–D6, với ít nhất hai tiêu chí cho mỗi câu. Câu ML thực hiện theo bộ yêu cầu riêng trong đề.
+Động cơ, phạm vi dữ liệu, tiêu chí D và giới hạn của từng câu được ghi chi tiết trong [QUESTIONS.md](doc/QUESTIONS.md). Nhóm có **3 câu non-ML và 1 câu ML**, mỗi người phụ trách **2 câu**. Các câu non-ML phủ **5/6 tiêu chí chiều sâu (D2–D6)**, mỗi câu đáp ứng ít nhất 3 tiêu chí.
+
+### Các notebook công khai liên quan và điểm khác biệt của nhóm
+
+Trên [tab Code của dataset trên Kaggle](https://www.kaggle.com/datasets/ggtejas/tmdb-imdb-merged-movies-dataset/code) (và tập TMDB nguồn của `asaniczka`), các notebook cộng đồng chủ yếu tập trung vào hai hướng:
+
+- **Khám phá dữ liệu tổng quan (EDA cơ bản):** thống kê mô tả top phim điểm cao/doanh thu cao, biểu đồ phân phối đơn lẻ theo năm hoặc thể loại.
+- **Hệ gợi ý phim (Content-based Recommendation System):** dùng `overview`, `genres`, `cast`, `directors` kết hợp TF-IDF và độ tương đồng cosine để gợi ý phim tương tự.
+
+**Điểm khác biệt của nhóm:** nhóm không tái sử dụng mã hay câu hỏi của các notebook trên, mà tập trung kiểm tra chất lượng ghép nối hai nguồn (`id`/`tconst` trùng, giá trị 0/1/2), đặt câu hỏi đối chiếu trực tiếp hai nền tảng IMDb–TMDB có kiểm soát thể loại, bootstrap 95% và kiểm tra độ bền theo ngưỡng lượt chấm; xây dựng bài toán ML dự đoán điểm IMDb chia theo thời gian nghiêm ngặt để tránh rò rỉ dữ liệu; và phân tích thời lượng, doanh thu có kiểm soát giai đoạn và phân tầng ngân sách.
 
 ### Các điểm cần kiểm tra trước phân tích
 
@@ -110,12 +119,12 @@ README giới thiệu dữ liệu và định hướng. Bốn câu hỏi đã đ
 
 ## 7. Tổ chức làm việc
 
-Các thành viên cần có đóng góp trên Git và hiểu toàn bộ bài làm để trả lời Q&A. Bổ sung tên, MSSV và phân công thực tế vào bảng sau:
+Các thành viên cùng đóng góp trên Git và chịu trách nhiệm nắm vững toàn bộ quy trình để trả lời Q&A.
 
-| Thành viên | MSSV | Câu hỏi phụ trách | Công việc |
+| Thành viên | MSSV | Câu hỏi phụ trách | Công việc chính |
 | --- | --- | --- | --- |
-| Thành viên 1 — chưa điền | Chưa điền | Q1, Q2 (dự kiến) | Chưa phân công chi tiết |
-| Thành viên 2 — chưa điền | Chưa điền | Q3, Q4 (dự kiến) | Chưa phân công chi tiết |
+| Trần Thuận Khang | 24127054 | Q1, Q2 (ML) | Khám phá dữ liệu, chuẩn hóa module làm sạch `src/data_prep.py`, phân tích so lệch điểm IMDb–TMDB (Q1), xây dựng mô hình dự đoán điểm IMDb (Q2), slides phần Q1–Q2 |
+| Mai Đăng Khánh | 24127419 | Q3, Q4 | Khám phá biến thời lượng & tài chính, phân tích xu hướng thời lượng 1990–2024 (Q3), phân tích doanh thu theo thể loại & mức ngân sách (Q4), slides phần Q3–Q4 |
 
 Xem [kế hoạch nhóm](doc/planning/PLAN.md) để theo dõi việc tiếp theo, phân công và bàn giao.
 
@@ -131,11 +140,13 @@ MoviesDataset/
 │   │   └── TMDB  IMDB Movies Dataset.csv  # tải riêng, không commit
 │   └── processed/                       # các CSV đã xử lý cho Q1–Q4
 ├── src/                                 # các hàm Python dùng chung
-│   └── __init__.py
+│   ├── __init__.py
+│   └── data_prep.py                     # đọc, làm sạch và xuất các tập Q1–Q4
 ├── notebooks/
 │   ├── 01_collection_exploration.ipynb   # khám phá và xuất các tập dữ liệu
-│   ├── 02_analysis.ipynb                 # phân tích Q1, Q3, Q4
+│   ├── 02_analysis.ipynb                 # phân tích Q1, Q3, Q4 (đọc từ data/processed/)
 │   └── 03_ml_question.ipynb              # dự đoán điểm IMDb (Q2)
+├── slides.pdf                           # bản xuất PDF của slides trình bày
 └── doc/
     ├── CSC17104_2026_Final_Project.pdf
     └── planning/
@@ -144,7 +155,7 @@ MoviesDataset/
             └── task.md
 ```
 
-Đã cập nhật [notebook thu thập và khám phá](notebooks/01_collection_exploration.ipynb) ngày **19/11/2026**, gồm **50 cell code đã chạy và 12 hình**. Các mục từ 2 đến 7 được chia nhỏ, có lời giải thích cạnh bảng/hình và thu gọn code mặc định. Notebook trình bày quy mô các mẫu khám phá, mối liên hệ sơ bộ giữa các thuộc tính và hướng tiền xử lý Q1–Q4. [Notebook 02](notebooks/02_analysis.ipynb) phân tích Q1, Q3 và Q4. [Notebook 03](notebooks/03_ml_question.ipynb) so sánh ba cách dự đoán điểm IMDb cho Q2. Notebook 01 xuất tập đầy đủ `q2_imdb_rating_prediction_full.csv` cùng ba tệp `q2_imdb_rating_prediction_train.csv`, `q2_imdb_rating_prediction_validation.csv` và `q2_imdb_rating_prediction_test.csv` trong `data/processed/`. Khi đã có các tệp này, có thể mở thẳng notebook 03.
+[Notebook 01](notebooks/01_collection_exploration.ipynb) khám phá dữ liệu gốc (52 cell code, 12 hình) và gọi `src/data_prep.py` để làm sạch, xuất 7 tập CSV vào `data/processed/` (`q1`, `q2_full`, `q2_train`, `q2_validation`, `q2_test`, `q3`, `q4`). [Notebook 02](notebooks/02_analysis.ipynb) (Q1, Q3, Q4) và [Notebook 03](notebooks/03_ml_question.ipynb) (Q2) đọc trực tiếp các tập đã làm sạch trong `data/processed/` thông qua `src/data_prep.py`, còn các phép lọc thử nghiệm riêng của từng câu hỏi được xử lý ngay trong notebook. Sau khi clone repo (đã có sẵn 7 file trong `data/processed/`), có thể chạy thẳng notebook 02 và 03; để chạy lại từ dữ liệu gốc, tải CSV vào `data/raw/` và chạy theo thứ tự `01 → 02 → 03`.
 
 Notebook 01 tự tìm thư mục gốc repository, giữ nguyên CSV và lưu bảng/biểu đồ trong file `.ipynb`. Khi đã kích hoạt `movies-dataset`, có thể chạy lại toàn bộ bằng:
 
