@@ -245,9 +245,53 @@ jupyter lab
 
 Kết thúc Jupyter bằng `Ctrl+C` trong terminal; thoát môi trường bằng `conda deactivate`.
 
-Khi nhóm thống nhất đổi thư viện, cập nhật phiên bản trong `environment.yml` và dùng `conda env update -n movies-dataset -f environment.yml` để áp dụng trên mỗi máy. Dùng cùng bản CSV, quy tắc chia dữ liệu và giá trị `random_state` để kết quả có thể tái lập.
+Khi nhóm thống nhất đổi thư viện, cập nhật phiên bản trong `environment.yml` và dùng `conda env update -n movies-dataset -f environment.yml` để áp dụng trên mỗi máy. Dùng cùng bản CSV, quy tắc chia dữ liệu và giá trị `random_state` để kết quả có thể tái lập. Duy trì nhật ký sử dụng LLM trong `LLM_USAGE.md`.
 
-Trước khi nộp, nhóm bổ sung các câu hỏi đã chốt và người phụ trách, kết quả chính, các notebook công khai liên quan cùng điểm khác biệt của nhóm, reflection cá nhân và slides hoàn chỉnh. Duy trì nhật ký sử dụng LLM trong `LLM_USAGE.md`.
+## 9. Tổng kết và Reflection
+
+### 9.1. Các phát hiện chính (Key findings)
+
+1. **Hai nền tảng IMDb và TMDB lệch trung bình khoảng 0,53 điểm trên cùng một phim (Q1):** Trên 77.674 phim có ít nhất 10 lượt chấm mỗi bên, IMDb cao hơn ở **55,27%** số phim, TMDB cao hơn ở **41,92%** và bằng nhau **2,81%**. Khi nâng ngưỡng lên 100 lượt/bên (18.056 phim), khoảng cách trung bình thu hẹp còn **0,369 điểm**. Hướng lệch phân hóa rõ theo thể loại: IMDb dẫn mạnh ở phim tài liệu (*Documentary*, 70,3% phim, TB −0,269 điểm), còn TMDB dẫn mạnh ở phim kinh dị (*Horror*, 62,7% phim, TB +0,337 điểm).
+2. **Hồ sơ phim chỉ đủ để ước lượng sơ bộ điểm IMDb, không thay thế việc tra cứu điểm thực tế (Q2):** Trên 43.911 phim test phát hành 2020–2024, **Random Forest** (dùng thể loại, thời lượng, ngôn ngữ gốc, năm phát hành) đạt **MAE 0,883 điểm**, giảm **19,7%** so với baseline trung vị (1,099 điểm), với **66,2%** dự đoán lệch tối đa 1 điểm. Thể loại (+0,246 MAE khi xáo trộn) và thời lượng (+0,129) là hai tín hiệu mạnh nhất, nhưng mô hình kéo các phim điểm cực cao (≥ 8) và cực thấp (< 4) về giữa (lệch trung bình −1,81 và +2,04 điểm).
+3. **Thời lượng phim toàn mẫu không dài thêm mà giảm nhẹ từ 91 xuống 88 phút giai đoạn 1990–2024 (Q3):** Trên 209.322 tác phẩm, trung vị giảm từ 91 phút (1990–1999) xuống thấp nhất 86 phút (2010–2019, lúc tỷ lệ tác phẩm < 60 phút cao nhất ở mức 28,0%) rồi nhích lên 88 phút (2020–2024), chênh **−3 phút** (95% CI: `[−4; −3]`). Kết luận giảm vẫn giữ nguyên khi lọc riêng tác phẩm ≥ 60 phút (−2 phút).
+4. **Cùng mức ngân sách, thể loại có doanh thu trung vị dẫn đầu phụ thuộc rõ vào phân khúc (Q4):** Trên 8.049 tác phẩm có đủ số liệu tài chính dương (1990–2024), ở nhóm **ngân sách cao**, *Adventure* là thể loại duy nhất giữ vị trí top 3 ở cả bốn giai đoạn (giai đoạn 2010–2019: *Science Fiction* 286,15 triệu, *Adventure* 268,43 triệu đơn vị CSV). Ở nhóm **ngân sách vừa**, *Horror* vươn lên đứng đầu từ năm 2010 trở đi; còn ở **ngân sách thấp**, không có một thể loại dẫn đầu xuyên suốt.
+
+> **Phát hiện bất ngờ nhất:** Trái với cảm nhận phổ biến rằng phim ngày nay ngày càng dài hơn, **13/19 thể loại** trong mẫu 1990–2024 lại có thời lượng trung vị giảm — nhưng riêng **phim tài liệu (*Documentary*)** lại tăng liên tục qua cả bốn giai đoạn, từ **60 phút lên 80 phút (+20 phút)** (và phim tiếng Nhật tăng **+15,5 phút**). Tương tự ở Q1, dù IMDb chấm cao hơn ở quá nửa số phim (55,3%), trung bình toàn mẫu lại nghiêng nhẹ về TMDB (+0,006 điểm) vì mỗi khi TMDB dẫn thì biên độ dẫn lớn hơn (0,636 so với 0,471 điểm).
+
+### 9.2. Giới hạn (Limitations)
+
+- **Về dữ liệu:**
+  - Bộ CSV ghép thiếu cột `titleType` của IMDb nên không tách rạch ròi được phim điện ảnh chiếu rạp với phim ngắn, phim tài liệu ngắn hay tác phẩm truyền hình.
+  - Dữ liệu tài chính (`budget`, `revenue`) chỉ dương đồng thời ở **1,81%** tổng số dòng (8.049 tác phẩm), trong đó **72,68%** có ngôn ngữ gốc tiếng Anh (`en`), đồng thời chưa xác minh được đồng tiền theo từng dòng, phạm vi thị trường doanh thu và chưa điều chỉnh lạm phát; thiếu chi phí phát hành/chia sẻ phòng vé nên không suy ra lợi nhuận thực.
+  - Điểm và số lượt chấm chỉ là ảnh chụp tại một thời điểm (snapshot), không có lịch sử biến động theo thời gian hay thông tin nhóm người chấm.
+- **Về phương pháp:**
+  - Với dữ liệu đa nhãn (`genres`), một tác phẩm góp mặt ở nhiều nhóm thể loại nên các nhóm có phần phim giao nhau.
+  - Ở Q2, mô hình cây (`Random Forest`) không ngoại suy được theo xu hướng của `release_year` ngoài miền huấn luyện (`≤ 2015` trên validation và `≤ 2019` trên test), đồng thời chỉ mới dùng 4 đặc trưng hồ sơ cơ bản.
+- **Về phạm vi:** Các kết luận chỉ áp dụng cho tập tác phẩm `Released`, có cặp mã `id` và `tconst` duy nhất trong bản CSV v578; không suy rộng sang toàn bộ lịch sử điện ảnh hay các phim chưa phát hành / có mã trùng.
+
+### 9.3. Hướng phát triển (Future work)
+
+- **Bổ sung dữ liệu:** Ghép thêm bảng `title.basics` từ IMDb Non-Commercial Datasets qua khóa `tconst` để lấy `titleType` (lọc riêng `movie` chiếu rạp), và bổ sung dữ liệu tỷ giá/chỉ số lạm phát (CPI) để quy đổi ngân sách và doanh thu về cùng mặt bằng giá thực.
+- **Mở rộng mô hình Q2:** Thử thêm các đặc trưng có sẵn trước khi phát hành như lịch sử điểm của đạo diễn/diễn viên chính (tính strictly theo thời gian để tránh rò rỉ), trích xuất đặc trưng văn bản từ `overview`/`tagline`, và so sánh thêm với `HistGradientBoostingRegressor` hoặc `LightGBM`.
+- **Mở rộng câu hỏi:** Phân tích sâu nguyên nhân lệch điểm IMDb–TMDB theo quốc gia sản xuất hoặc năm phát hành, và kiểm tra riêng phân khúc phim tiếng Anh cho Q4 để loại trừ nhiễu quy đổi nội tệ.
+
+### 9.4. Reflection cá nhân (Individual reflection)
+
+#### Trần Thuận Khang (`24127054` — phụ trách Q1, Q2)
+
+> *(Khang đọc lại và chỉnh sửa lại bằng lời văn của mình trước khi nộp bài.)*
+
+- **Khó khăn gặp phải và cách vượt qua:**
+  - *Dữ liệu thực tế nhiễu và nặng (~282 MB):* Gặp tình trạng trùng mã `id`/`tconst` (một mã IMDb nối nhiều mã TMDB) và các giá trị `0`, `1`, `2` không rõ nghĩa ở thời lượng, tài chính. Cách xử lý là kiểm tra độ nhất quán theo từng khóa, đối chiếu thủ công một số phim thực tế với nguồn ngoài, rồi tách quy chuẩn làm sạch dùng chung vào `src/data_prep.py` và xuất các tập sạch trong `data/processed/`.
+  - *Tránh rò rỉ dữ liệu trong bài toán ML (Q2):* Dễ vô tình đưa các cột hậu phát hành (`vote_average`, `vote_count`, `popularity`, `numVotes`, `revenue`) hoặc tính trung vị thời lượng trước khi chia tập. Đã khắc phục bằng cách chia tập nghiêm ngặt theo năm phát hành, xây dựng `Pipeline`/`ColumnTransformer` để mọi bước học tham số chỉ chạy trên tập huấn luyện của từng fold.
+- **Bài học rút ra:** Hiểu rõ hơn tầm quan trọng của việc kiểm tra chất lượng dữ liệu trước khi phân tích, phân biệt giữa so sánh trung bình có dấu vs. khoảng cách tuyệt đối (Q1), cách ước lượng bất định bằng bootstrap theo đúng đơn vị phim, và cách tổ chức môi trường Conda (`environment.yml`) + Git để hai thành viên tái lập cùng kết quả.
+- **Cách sử dụng công cụ LLM:** Dùng LLM để giải thích khái niệm thống kê/ML (bootstrap, `ColumnTransformer`, `CountVectorizer` cho đa nhãn, `permutation_importance`), gỡ lỗi môi trường/code và gợi ý cấu trúc trình bày; toàn bộ số liệu được chạy kiểm chứng trực tiếp trong môi trường `movies-dataset` và ghi nhận lại trong [LLM_USAGE.md](LLM_USAGE.md).
+
+#### Mai Đăng Khánh (`24127419` — phụ trách Q3, Q4)
+
+- **Khó khăn gặp phải và cách vượt qua:** *[Mai Đăng Khánh tự điền]*
+- **Bài học rút ra:** *[Mai Đăng Khánh tự điền]*
+- **Cách sử dụng công cụ LLM:** *[Mai Đăng Khánh tự điền]*
 
 ## Tài liệu tham khảo
 
