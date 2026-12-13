@@ -289,9 +289,11 @@ Khi nhóm thống nhất đổi thư viện, cập nhật phiên bản trong `en
 
 #### Mai Đăng Khánh (`24127419` — phụ trách Q3, Q4)
 
-- **Khó khăn gặp phải và cách vượt qua:** *[Mai Đăng Khánh tự điền]*
-- **Bài học rút ra:** *[Mai Đăng Khánh tự điền]*
-- **Cách sử dụng công cụ LLM:** *[Mai Đăng Khánh tự điền]*
+- **Khó khăn gặp phải và cách vượt qua:**
+  - *Thời lượng phim (Q3).* Khi thấy thời lượng trung vị giảm 3 phút, em tự hỏi liệu nguyên nhân có phải do tỷ lệ phim ngắn thay đổi giữa các giai đoạn. Vì dữ liệu thiếu cột `titleType`, em thử tính lại trên các tác phẩm dài từ 60 phút trở lên. Mức giảm còn 2 phút. Cách kiểm tra này giúp em thấy xu hướng giảm vẫn còn dù chưa thể tách chính xác phim điện ảnh khỏi các loại tác phẩm khác.
+  - *Doanh thu theo thể loại (Q4).* Hai phim cùng thuộc nhóm ngân sách cao vẫn có thể chênh nhau nhiều lần về kinh phí. Em thử chia ngân sách trong từng giai đoạn thành bốn mức thay vì ba rồi so lại thứ hạng doanh thu trung vị. Chỉ 5 trong 8 nhóm có thể đối chiếu giữ nguyên thể loại dẫn đầu.
+- **Bài học rút ra:** Điều khiến em nhớ nhất là ở nhóm ngân sách cao nhất giai đoạn 2010–2019, *Adventure* thay *Science Fiction* ở vị trí đầu khi em đổi cách chia nhóm. Từ đó, em học được cách kiểm tra xem kết luận nào còn đúng khi thay đổi điều kiện lọc hoặc cách phân nhóm, đồng thời nêu rõ những điều kiện này khi trình bày kết quả.
+- **Cách sử dụng công cụ LLM:** Em dùng OpenAI Codex để rà soát Q3 và Q4, gợi ý cách trình bày chênh lệch thời lượng theo nhóm và hỗ trợ đếm số nhóm giữ nguyên thể loại dẫn đầu. Codex cũng hỗ trợ chạy lại phân tích trên CSV gốc để em có kết quả đối chiếu. Chi tiết được ghi trong [LLM_USAGE.md](LLM_USAGE.md).
 
 ## Tài liệu tham khảo
 
