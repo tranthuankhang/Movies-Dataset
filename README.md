@@ -144,7 +144,7 @@ MoviesDataset/
 │   └── data_prep.py                     # đọc, làm sạch và xuất các tập Q1–Q4
 ├── notebooks/
 │   ├── 01_collection_exploration.ipynb   # khám phá và xuất các tập dữ liệu
-│   ├── 02_analysis.ipynb                 # phân tích Q1, Q3, Q4 (đọc từ data/processed/)
+│   ├── 02_analysis.ipynb                 # phân tích Q1, Q3, Q4 (đọc từ data/raw/)
 │   └── 03_ml_question.ipynb              # dự đoán điểm IMDb (Q2)
 ├── slides.pdf                           # bản xuất PDF của slides trình bày
 └── doc/
@@ -155,7 +155,11 @@ MoviesDataset/
             └── task.md
 ```
 
-[Notebook 01](notebooks/01_collection_exploration.ipynb) khám phá dữ liệu gốc (31 cell code, 5 hình) và gọi `src/data_prep.py` để làm sạch, xuất 7 tập CSV vào `data/processed/` (`q1`, `q2_full`, `q2_train`, `q2_validation`, `q2_test`, `q3`, `q4`). [Notebook 02](notebooks/02_analysis.ipynb) (Q1, Q3, Q4) và [Notebook 03](notebooks/03_ml_question.ipynb) (Q2) đọc trực tiếp các tập đã làm sạch trong `data/processed/` thông qua `src/data_prep.py`, còn các phép lọc thử nghiệm riêng của từng câu hỏi được xử lý ngay trong notebook. Sau khi clone repo (đã có sẵn 7 file trong `data/processed/`), có thể chạy thẳng notebook 02 và 03; để chạy lại từ dữ liệu gốc, tải CSV vào `data/raw/` và chạy theo thứ tự `01 → 02 → 03`.
+[Notebook 01](notebooks/01_collection_exploration.ipynb) khám phá dữ liệu gốc (31 cell code, 5 hình) và gọi `src/data_prep.py` để làm sạch, xuất 7 tập CSV vào `data/processed/` (`q1`, `q2_full`, `q2_train`, `q2_validation`, `q2_test`, `q3`, `q4`).
+
+[Notebook 02](notebooks/02_analysis.ipynb) chạy độc lập khi có CSV gốc trong `data/raw/`. Ô đầu tiên đọc các cột cần thiết và gọi `prepare_question_datasets()` để tạo các mẫu và bảng đếm số dòng qua từng bước lọc cho Q1, Q3, Q4. Notebook xử lý trong bộ nhớ, không đọc hay ghi đè các CSV trong `data/processed/`.
+
+[Notebook 03](notebooks/03_ml_question.ipynb) đọc các tập Q2 có sẵn trong `data/processed/` và có thể chạy ngay sau khi clone repository. Nếu đổi CSV gốc, chạy notebook 01 để tạo lại các tập Q2 trước khi chạy notebook 03.
 
 Notebook 01 tự tìm thư mục gốc repository, giữ nguyên CSV và lưu bảng/biểu đồ trong file `.ipynb`. Khi đã kích hoạt `movies-dataset`, có thể chạy lại toàn bộ bằng:
 
@@ -232,7 +236,7 @@ conda list
 jupyter lab
 ```
 
-Python cần là **3.11.13**, pandas **2.2.3** và scikit-learn **1.6.1**. Trong JupyterLab hoặc VS Code, chọn kernel **Python (movies-dataset)**. Ví dụ đọc dữ liệu ở mục 2 giả định thư mục làm việc là gốc repository; nếu chạy từ `notebooks/`, điều chỉnh đường dẫn về `../data/raw/`. Khi các notebook đã được nhóm viết, chạy theo thứ tự **01 → 02 → 03**.
+Python cần là **3.11.13**, pandas **2.2.3** và scikit-learn **1.6.1**. Trong JupyterLab hoặc VS Code, chọn kernel **Python (movies-dataset)**. Ví dụ đọc dữ liệu ở mục 2 giả định thư mục làm việc là gốc repository; nếu chạy từ `notebooks/`, điều chỉnh đường dẫn về `../data/raw/`. Để xem toàn bộ quy trình, chạy theo thứ tự **01 → 02 → 03**. Nếu chỉ phân tích Q1, Q3 và Q4, có thể chạy thẳng **02** sau khi tải CSV gốc.
 
 **6. Những lần làm việc tiếp theo**
 

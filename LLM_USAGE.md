@@ -35,5 +35,6 @@ Ghi lại mỗi lần sử dụng LLM đáng kể: công cụ, yêu cầu và c�
 | 04/12/2026 | OpenAI Codex | Chuyển mục 8 của Q2 thành kết luận từ nhận xét của Khang về mức điểm quanh 6 và kết quả mô hình đã chạy | Codex đối chiếu trung vị train/test, soạn đoạn kết từ các bảng đánh giá và bỏ phần tài liệu đối chiếu ở cuối notebook. | Khang |
 | 04/12/2026 | OpenAI Codex | Làm rõ số tác phẩm bị loại hoặc được xử lý trong Q2 và điểm cao, thấp theo thể loại, thời lượng | Codex bổ sung bảng số lượng theo tập và bảng trung vị thực tế, dự đoán theo nhóm, chạy lại notebook rồi cập nhật kết luận theo yêu cầu. | Khang |
 | 04/12/2026 | OpenAI Codex | Gộp các trường hợp thời lượng trống, không đọc được hoặc âm và kiểm tra lựa chọn giữ tác phẩm thiếu thể loại | Codex chạy lại bảng xử lý và so hai cách huấn luyện Random Forest trên cùng các phim validation có nhãn, đồng thời báo sai số riêng của nhóm thiếu nhãn. | Khang |
+| 13/12/2026 | OpenAI Codex | Thay các bảng đếm nhập tay và cho notebook 02 chạy độc lập từ CSV gốc | Dùng lại `prepare_question_datasets()` để lấy mẫu và số dòng sau từng bước lọc của Q1, Q3, Q4. Chạy thử không có notebook 01 hay CSV đã xử lý và đối chiếu với kết quả cũ. | Khang |
 
 Nhóm bổ sung các lần sử dụng trước đây nếu có và tiếp tục ghi trong quá trình thực hiện. Những mục trên chưa thay thế việc kiểm tra và xác nhận của từng thành viên.
