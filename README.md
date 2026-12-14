@@ -213,4 +213,3 @@ Kết quả đối chiếu với bản v578 gồm 77.674 phim ở Q1, 407.278 t�
 - [IMDb Non-Commercial Datasets](https://developer.imdb.com/non-commercial-datasets/).
 - [TMDB API FAQ](https://developer.themoviedb.org/docs/faq).
 - [Creative Commons CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
-- [Final Project](doc/CSC17104_2026_Final_Project.pdf) — tài liệu yêu cầu đồ án do giảng viên cung cấp.
