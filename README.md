@@ -77,7 +77,7 @@ Chủ đề phim ảnh gần gũi và có nhiều câu hỏi thực tế để k
 | Q3. Phim có ngày càng dài hơn không? | **Mai Đăng Khánh** (Non-ML: D2, D4, D5, D6). Theo dõi thời lượng trung vị 1990–2024 trên 209.322 tác phẩm, kiểm soát theo thể loại và ngôn ngữ, bootstrap 95% và kiểm tra mốc ≥ 60 phút. | Trung vị giảm từ **91 phút** (1990–1999) xuống **86 phút** (2010–2019) rồi lên **88 phút** (2020–2024) — chênh **−3 phút** (95% CI: `[−4; −3]`). **13/19 thể loại** giảm; ngược lại phim tài liệu tăng **+20 phút** (60 → 80 phút) và phim tiếng Nhật tăng **+15,5 phút**. |
 | Q4. Cùng mức ngân sách, thể loại phim nào thường có doanh thu cao hơn? | **Mai Đăng Khánh** (Non-ML: D4, D5, D6). So doanh thu trung vị theo 3 mức ngân sách trong 4 giai đoạn trên 8.049 tác phẩm, bootstrap 95% so với *Drama* và thử đổi cách chia/lọc cực trị. | Với ngân sách **cao**, *Adventure* là thể loại duy nhất vào top 3 ở cả 4 giai đoạn (giai đoạn 2010–2019: *Sci-Fi* 286,15 triệu, *Adventure* 268,43 triệu đơn vị CSV). Ở mức **vừa**, *Horror* dẫn đầu từ 2010 trở đi. Lưu ý: mẫu chỉ chiếm 1,81% CSV và 72,68% là phim tiếng Anh. |
 
-Động cơ, phạm vi dữ liệu, tiêu chí D và giới hạn của từng câu được ghi chi tiết trong [QUESTIONS.md](doc/QUESTIONS.md). Nhóm có **3 câu non-ML và 1 câu ML**, mỗi người phụ trách **2 câu**. Các câu non-ML phủ **5/6 tiêu chí chiều sâu (D2–D6)**, mỗi câu đáp ứng ít nhất 3 tiêu chí.
+Xem phân tích Q1, Q3 và Q4 trong [notebook 02](notebooks/02_analysis.ipynb) và mô hình dự đoán cho Q2 trong [notebook 03](notebooks/03_ml_question.ipynb). Nhóm có **3 câu non-ML và 1 câu ML**, mỗi người phụ trách **2 câu**. Các câu non-ML phủ **5/6 tiêu chí chiều sâu (D2–D6)**, mỗi câu đáp ứng ít nhất 3 tiêu chí.
 
 ### Các notebook công khai liên quan và điểm khác biệt của nhóm
 
@@ -108,7 +108,7 @@ MoviesDataset/
 ├── LLM_USAGE.md
 ├── data/
 │   ├── raw/                              # đặt CSV tải ở mục 2 tại đây
-│   └── processed/                        # notebook 01 tạo các CSV đã xử lý
+│   └── processed/                        # ZIP có sẵn 3 CSV của Q2
 ├── src/
 │   ├── __init__.py
 │   └── data_prep.py
@@ -116,11 +116,10 @@ MoviesDataset/
 │   ├── 01_collection_exploration.ipynb
 │   ├── 02_analysis.ipynb
 │   └── 03_ml_question.ipynb
-├── slides.pdf
-└── doc/
-    ├── CSC17104_2026_Final_Project.pdf
-    └── QUESTIONS.md
+└── slides.pdf
 ```
+
+Bản ZIP có sẵn ba tập train, validation và test của Q2 nên có thể chạy riêng notebook 03 ngay sau khi thiết lập môi trường. Để chạy notebook 01 và 02, tải [CSV gốc](#2-tải-dữ-liệu) rồi đặt vào `data/raw/`.
 
 ### Bước 1. Mở thư mục dự án
 
@@ -149,7 +148,7 @@ python -m ipykernel install --user --name movies-dataset --display-name "Python 
 | --- | --- | --- |
 | [01 · Thu thập và khám phá](notebooks/01_collection_exploration.ipynb) | CSV gốc | Khám phá dữ liệu và tạo hoặc ghi đè 7 CSV trong `data/processed/`. Giữ nguyên CSV gốc. |
 | [02 · Phân tích Q1, Q3 và Q4](notebooks/02_analysis.ipynb) | CSV gốc | Tạo mẫu và bảng đếm trong bộ nhớ bằng [quy trình dùng chung](src/data_prep.py). Có thể chạy độc lập. |
-| [03 · Học máy cho Q2](notebooks/03_ml_question.ipynb) | Ba CSV `q2_imdb_rating_prediction_train.csv`, `q2_imdb_rating_prediction_validation.csv` và `q2_imdb_rating_prediction_test.csv` trong `data/processed/` | Huấn luyện, kiểm định theo năm và so sánh sai số dự đoán. Nếu chưa có ba file hoặc đã thay CSV gốc, chạy lại 01 trước. |
+| [03 · Học máy cho Q2](notebooks/03_ml_question.ipynb) | Ba CSV `q2_imdb_rating_prediction_train.csv`, `q2_imdb_rating_prediction_validation.csv` và `q2_imdb_rating_prediction_test.csv` trong `data/processed/` | Huấn luyện, kiểm định theo năm và so sánh sai số dự đoán. Nếu thiếu bất kỳ tập nào, notebook 03 tự tạo lại cả 7 CSV từ CSV gốc. Nếu thay CSV gốc khi đã có đủ ba tập, chạy lại notebook 01 trước để cập nhật dữ liệu. |
 
 Có thể chạy cả ba từ terminal thay cho JupyterLab. Lệnh sau lưu bản chạy mới trong `runs/` và giữ nguyên các file `.ipynb` gốc.
 
