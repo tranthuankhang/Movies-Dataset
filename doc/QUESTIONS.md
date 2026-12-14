@@ -2,7 +2,7 @@
 
 Theo mục 3.3 của đề, nhóm hai người có **4 câu hỏi tổng cộng**. Mỗi thành viên phụ trách **2 câu** và ít nhất **1 trong 4 câu** dùng học máy (ML). [Đề Final Project, trang 2–4](CSC17104_2026_Final_Project.pdf)
 
-Bảng dưới đây dùng phương án **3 câu non-ML và 1 câu ML** làm khung để hai thành viên thảo luận. Sau khi thống nhất, cập nhật danh sách câu hỏi và người phụ trách trong [README](../README.md#6-câu-hỏi-phân-tích-dự-kiến).
+Nhóm phân công ba câu phân tích và một câu học máy. [README](../README.md#6-câu-hỏi-phân-tích-và-kết-quả-chính) tổng hợp kết quả của từng câu.
 
 | Câu | Loại | Người phụ trách | Câu hỏi đã chốt |
 | --- | --- | --- | --- |
@@ -11,12 +11,7 @@ Bảng dưới đây dùng phương án **3 câu non-ML và 1 câu ML** làm khu
 | Q3 | Non-ML | Khánh | Phim có ngày càng dài hơn không? |
 | Q4 | Non-ML | Khánh | Cùng mức ngân sách, thể loại phim nào thường có doanh thu cao hơn? |
 
-## Cách điền
-
-- **Câu hỏi** — viết thành một câu cụ thể, nêu biến cần phân tích hoặc dự đoán và phạm vi so sánh khi có liên quan. Kiểm tra xem dữ liệu hiện có đủ để trả lời hay không.
-- **Động cơ** — giải thích vì sao câu hỏi đáng trả lời, ai sẽ quan tâm và kết quả giúp họ đưa ra quyết định gì.
-- **Câu non-ML** — chọn ít nhất **2 tiêu chí D1–D6** cho mỗi câu và ghi rõ sẽ thực hiện từng tiêu chí ra sao. Các câu non-ML cộng lại phải phủ ít nhất **4 tiêu chí khác nhau**.
-- **Câu ML** — nêu rõ dự đoán gì, cho ai, vào thời điểm nào và dùng được những thông tin nào tại thời điểm đó.
+## Tiêu chí chiều sâu cho các câu non-ML
 
 | Tiêu chí | Cách áp dụng |
 | --- | --- |

@@ -1,10 +1,12 @@
 # TMDB + IMDb Movies Dataset
 
-Dự án cuối kỳ môn **Lập trình cho khoa học dữ liệu**, sử dụng dữ liệu phim kết hợp từ TMDB và IMDb để khám phá mối liên hệ giữa ngân sách, doanh thu, đặc điểm phim và đánh giá của khán giả.
+Đồ án cuối kỳ môn **Lập trình cho khoa học dữ liệu** của Trần Thuận Khang (24127054) và Mai Đăng Khánh (24127419). Nhóm phân tích chênh lệch điểm TMDB và IMDb, dự đoán điểm IMDb từ hồ sơ phim, khảo sát thời lượng theo thời gian và so sánh doanh thu theo thể loại trong cùng mức ngân sách.
+
+[Tải CSV gốc](https://drive.google.com/file/d/1g1Wy1l1x1INs0JDn8SZuHJy1GsFj5O8D/view?usp=sharing) · [Hướng dẫn chạy](#8-cấu-trúc-repository-và-cách-chạy) · [Slide thuyết trình](slides.pdf) · [Nhật ký sử dụng LLM](LLM_USAGE.md)
 
 ## 1. Giới thiệu dataset
 
-Nhóm sử dụng **TMDB + IMDB Merged Movies Dataset**, được tài khoản **ggtejas** công bố trên [Kaggle](https://www.kaggle.com/datasets/ggtejas/tmdb-imdb-merged-movies-dataset/data).
+Nhóm sử dụng **TMDB + IMDB Merged Movies Dataset**, được **Tejas Garg** (`ggtejas`) công bố trên [Kaggle](https://www.kaggle.com/datasets/ggtejas/tmdb-imdb-merged-movies-dataset/data).
 
 Theo mô tả của người đăng, bộ dữ liệu kết hợp metadata TMDB từ [dataset của asaniczka](https://www.kaggle.com/datasets/asaniczka/tmdb-movies-dataset-2023-930k-movies) với [IMDb Non-Commercial Datasets](https://developer.imdb.com/non-commercial-datasets/). File kết hợp bổ sung thông tin đạo diễn, biên kịch, diễn viên và đánh giá IMDb bên cạnh các thuộc tính TMDB.
 
@@ -18,28 +20,17 @@ Theo mô tả của người đăng, bộ dữ liệu kết hợp metadata TMDB 
 | Định dạng | CSV |
 | Giấy phép công bố trên Kaggle | **CC BY-NC-SA 4.0** |
 
-Số bản ghi, cột và dung lượng được kiểm tra trực tiếp trên bản CSV của nhóm ngày **05/11/2026**. Ngày tải thể hiện thời điểm nhóm lấy bản dữ liệu, không phải ngày cập nhật của toàn bộ dữ liệu trên TMDB/IMDb. Quy mô này đáp ứng điều kiện **tối thiểu khoảng 3.000 dòng và 10 cột** trong đề. Số bản ghi sử dụng cho từng câu hỏi sẽ được báo cáo riêng sau tiền xử lý.
-
 ## 2. Tải dữ liệu
 
-**CSV có dung lượng lớn hơn 100 MB nên không được lưu trực tiếp trong repository này.** Nhóm cung cấp file qua Google Drive. Để chạy các notebook đọc dữ liệu gốc, tải CSV riêng sau khi clone repo.
+1. [Tải bản CSV nhóm sử dụng từ Google Drive](https://drive.google.com/file/d/1g1Wy1l1x1INs0JDn8SZuHJy1GsFj5O8D/view?usp=sharing). Bản này trùng khớp với [bản v578 trên Kaggle, ngày 05/11/2026](https://www.kaggle.com/api/v1/datasets/download/ggtejas/tmdb-imdb-merged-movies-dataset?datasetVersionNumber=578). Nếu tải từ Kaggle, giải nén file ZIP để lấy CSV. [Nguồn trên Kaggle](https://www.kaggle.com/datasets/ggtejas/tmdb-imdb-merged-movies-dataset/data) được cập nhật thường xuyên nên phiên bản mới hơn có thể cho kết quả khác.
+2. Đặt file tại `data/raw/TMDB  IMDB Movies Dataset.csv`. Tên file có **hai dấu cách** giữa `TMDB` và `IMDB`. Chỉ cần tải một file CSV gốc.
+3. Từ thư mục gốc, chạy lệnh sau để kiểm tra đúng bản dữ liệu trên Ubuntu. Kết quả mong đợi là `OK`.
 
-- **[Tải CSV từ Google Drive](https://drive.google.com/file/d/1g1Wy1l1x1INs0JDn8SZuHJy1GsFj5O8D/view?usp=sharing)** — bản dữ liệu nhóm tải ngày **05/11/2026** để thực hiện đồ án.
-- **[Trang nguồn trên Kaggle](https://www.kaggle.com/datasets/ggtejas/tmdb-imdb-merged-movies-dataset/data)** — mô tả dataset, nguồn gốc và giấy phép.
-
-Tải file về, đặt trong `data/raw/` và giữ tên `TMDB  IMDB Movies Dataset.csv`. Nếu tên file tải về khác, đổi tên cho khớp hoặc sửa đường dẫn khi đọc dữ liệu. Git bỏ qua CSV gốc trong `data/raw/`. Bảy CSV đã xử lý trong `data/processed/` được lưu cùng repository. Sau khi clone, có thể chạy trực tiếp notebook 03 với các tập Q2 này.
-
-Ví dụ khi chạy từ thư mục gốc repository:
-
-```python
-import pandas as pd
-
-movies = pd.read_csv("data/raw/TMDB  IMDB Movies Dataset.csv", low_memory=False)
-print(movies.shape)
-movies.head()
+```bash
+echo 'f1c78500acd6a953492bdaa2413015b54baa082a213628e8ecd96be4e5dfe5f4  data/raw/TMDB  IMDB Movies Dataset.csv' | sha256sum -c -
 ```
 
-Với máy có bộ nhớ hạn chế, có thể đọc các cột cần dùng bằng `usecols` hoặc đọc theo từng phần bằng `chunksize`. Chỉ cần tải file kết hợp ở trên để thực hiện đồ án.
+CSV gốc có 443.656 dòng dữ liệu và 29 cột. Notebook 01 tạo lại bảy file CSV trong `data/processed/`. Cách thiết lập môi trường và thứ tự chạy nằm ở [mục 8](#8-cấu-trúc-repository-và-cách-chạy).
 
 ## 3. Giấy phép và mục đích sử dụng
 
@@ -49,7 +40,7 @@ Kaggle công bố bộ dữ liệu dưới giấy phép **[Creative Commons Attr
 - **Phi thương mại:** không sử dụng cho mục đích thương mại.
 - **Chia sẻ tương tự:** nếu phân phối bản dữ liệu đã chỉnh sửa, áp dụng cùng giấy phép hoặc giấy phép tương thích theo điều khoản CC.
 
-Nguồn trích dẫn: **ggtejas, TMDB + IMDB Merged Movies Dataset, Kaggle**; dữ liệu TMDB do **asaniczka** cung cấp trên Kaggle và dữ liệu IMDb từ **IMDb Non-Commercial Datasets**. Nhóm sử dụng file tải về làm dữ liệu đầu vào; các thay đổi khi làm sạch sẽ được mô tả trong notebook.
+Nguồn trích dẫn: **ggtejas, TMDB + IMDB Merged Movies Dataset, Kaggle**; dữ liệu TMDB do **asaniczka** cung cấp trên Kaggle và dữ liệu IMDb từ **IMDb Non-Commercial Datasets**. Nhóm sử dụng file tải về làm dữ liệu đầu vào; các bước làm sạch được mô tả trong [notebook 01](notebooks/01_collection_exploration.ipynb).
 
 Do dữ liệu được kết hợp từ nhiều nguồn, cần đồng thời lưu ý [điều kiện sử dụng dữ liệu IMDb](https://developer.imdb.com/non-commercial-datasets/) và [TMDB](https://developer.themoviedb.org/docs/faq). Nhãn giấy phép của bản tổng hợp không thay thế các điều kiện của nguồn gốc. Đồ án sử dụng dữ liệu cho phân tích học thuật phi thương mại và ghi rõ nguồn.
 
@@ -75,26 +66,14 @@ Do dữ liệu được kết hợp từ nhiều nguồn, cần đồng thời l
 
 Chủ đề phim ảnh gần gũi và có nhiều câu hỏi thực tế để khám phá. Bộ dữ liệu có đủ quy mô yêu cầu, nhiều loại thuộc tính và đánh giá từ hai nền tảng, giúp nhóm nghiên cứu cả doanh thu lẫn sự đón nhận của khán giả. Các thông tin về thể loại, thời gian phát hành và người tham gia sản xuất còn hỗ trợ phân tích theo nhóm.
 
-Đối chiếu với [đề Final Project](doc/CSC17104_2026_Final_Project.pdf) và điều kiện quy mô của môn học:
-
-| Yêu cầu | Cách triển khai với dataset |
-| --- | --- |
-| Dữ liệu công khai, nêu nguồn, cách thu thập và giấy phép | Dẫn trang Kaggle, mô tả việc kết hợp TMDB/IMDb và trình bày điều kiện sử dụng |
-| Tối thiểu khoảng 3.000 dòng, 10 cột | Bản CSV đang sử dụng có 443.656 bản ghi và 29 cột trước tiền xử lý |
-| Khám phá cấu trúc, kiểu dữ liệu, phân phối, giá trị thiếu và trùng | Kiểm tra mã phim, chuyển kiểu ngày/số, khảo sát biến tài chính, đánh giá và biến phân loại |
-| Đặt câu hỏi có ý nghĩa, cần nhiều bước để trả lời | Kết hợp lọc mẫu, tạo biến, phân nhóm, so sánh và trực quan hóa |
-| Tiền xử lý và phân tích bằng mô tả lẫn code | Trình bày lý do chọn cách xử lý và số mẫu còn lại cho từng câu hỏi trong notebook |
-| Reflection và references | Tổng kết khó khăn, bài học và tài liệu tham khảo sau khi thực hiện |
-| Hợp tác bằng Git/GitHub | Quản lý notebook và tài liệu trên repo; các thành viên làm trên nhánh riêng và hợp nhất theo quy trình của đề |
-
-README giới thiệu dữ liệu và định hướng. Bốn câu hỏi đã được chốt trong [QUESTIONS.md](doc/QUESTIONS.md). [Notebook 01](notebooks/01_collection_exploration.ipynb) khám phá raw và các mẫu phục vụ từng câu hỏi.
+[Notebook 01](notebooks/01_collection_exploration.ipynb) trình bày cách thu thập dữ liệu, các vấn đề về chất lượng và quy tắc chọn mẫu theo từng câu hỏi.
 
 ## 6. Câu hỏi phân tích và kết quả chính
 
 | Câu hỏi | Phụ trách & hướng thực hiện | Kết quả chính |
 | --- | --- | --- |
-| Q1. IMDb và TMDB chấm điểm lệch nhau như thế nào? | **Trần Thuận Khang** (Non-ML: D3, D4, D5, D6). So sánh cặp điểm trên 77.674 phim (≥ 10 lượt/bên), xét 19 thể loại, bootstrap 95% và kiểm tra độ bền ở ngưỡng 100 lượt. | IMDb cao hơn ở **55,27%** số phim; hai điểm lệch trung bình **0,53 điểm** (giảm còn **0,37 điểm** ở ngưỡng 100 lượt). IMDb thường cao hơn ở phim tài liệu (−0,269), còn TMDB cao hơn ở phim kinh dị (+0,337). |
-| Q2. Nhìn hồ sơ phim, đoán khán giả IMDb chấm mấy điểm? | **Trần Thuận Khang** (ML). Dự đoán `averageRating` từ thể loại, thời lượng, ngôn ngữ gốc và năm phát hành; chia tập theo thời gian (`<2016` / `2016–2019` / `2020–2024`). | Trên 43.911 phim test, **Random Forest** đạt **MAE 0,883 điểm** (giảm **19,7%** so với baseline trung vị 1,099; 66,2% dự đoán lệch ≤ 1 điểm). Thể loại và thời lượng là hai đặc trưng đóng góp nhiều nhất; mô hình kéo các phim điểm cực cao/thấp về giữa. |
+| Q1. IMDb và TMDB chấm điểm lệch nhau như thế nào? | **Trần Thuận Khang** (Non-ML: D3, D4, D5, D6). So sánh cặp điểm trên 77.674 phim (≥ 10 lượt/bên), xét 19 thể loại, bootstrap 95% và kiểm tra độ bền ở ngưỡng 100 lượt. | IMDb cao hơn ở **55,27%** số phim; khoảng cách tuyệt đối trung bình giữa hai điểm là **0,53 điểm** (giảm còn **0,37 điểm** ở ngưỡng 100 lượt). IMDb thường cao hơn ở phim tài liệu (−0,269), còn TMDB cao hơn ở phim kinh dị (+0,337). |
+| Q2. Nhìn hồ sơ phim, đoán khán giả IMDb chấm mấy điểm? | **Trần Thuận Khang** (ML). Dự đoán `averageRating` từ thể loại, thời lượng, ngôn ngữ gốc và năm phát hành; chia tập theo thời gian (train trước 2016, validation 2016–2019, test 2020–2025). Tập test thực tế có phim đến hết 2024. | Trên 43.911 phim test, **Random Forest** đạt **MAE 0,883 điểm** (giảm **19,7%** so với baseline trung vị 1,099; 66,2% dự đoán lệch ≤ 1 điểm). Thể loại và thời lượng là hai đặc trưng đóng góp nhiều nhất; mô hình kéo các phim điểm cực cao/thấp về giữa. |
 | Q3. Phim có ngày càng dài hơn không? | **Mai Đăng Khánh** (Non-ML: D2, D4, D5, D6). Theo dõi thời lượng trung vị 1990–2024 trên 209.322 tác phẩm, kiểm soát theo thể loại và ngôn ngữ, bootstrap 95% và kiểm tra mốc ≥ 60 phút. | Trung vị giảm từ **91 phút** (1990–1999) xuống **86 phút** (2010–2019) rồi lên **88 phút** (2020–2024) — chênh **−3 phút** (95% CI: `[−4; −3]`). **13/19 thể loại** giảm; ngược lại phim tài liệu tăng **+20 phút** (60 → 80 phút) và phim tiếng Nhật tăng **+15,5 phút**. |
 | Q4. Cùng mức ngân sách, thể loại phim nào thường có doanh thu cao hơn? | **Mai Đăng Khánh** (Non-ML: D4, D5, D6). So doanh thu trung vị theo 3 mức ngân sách trong 4 giai đoạn trên 8.049 tác phẩm, bootstrap 95% so với *Drama* và thử đổi cách chia/lọc cực trị. | Với ngân sách **cao**, *Adventure* là thể loại duy nhất vào top 3 ở cả 4 giai đoạn (giai đoạn 2010–2019: *Sci-Fi* 286,15 triệu, *Adventure* 268,43 triệu đơn vị CSV). Ở mức **vừa**, *Horror* dẫn đầu từ 2010 trở đi. Lưu ý: mẫu chỉ chiếm 1,81% CSV và 72,68% là phim tiếng Anh. |
 
@@ -102,20 +81,14 @@ README giới thiệu dữ liệu và định hướng. Bốn câu hỏi đã đ
 
 ### Các notebook công khai liên quan và điểm khác biệt của nhóm
 
-Trên [tab Code của dataset trên Kaggle](https://www.kaggle.com/datasets/ggtejas/tmdb-imdb-merged-movies-dataset/code) (và tập TMDB nguồn của `asaniczka`), các notebook cộng đồng chủ yếu tập trung vào hai hướng:
+Các notebook sau sử dụng bộ dữ liệu của `ggtejas`. Nhóm đối chiếu phạm vi câu hỏi và thông tin đầu vào với hai công trình này.
 
-- **Khám phá dữ liệu tổng quan (EDA cơ bản):** thống kê mô tả top phim điểm cao/doanh thu cao, biểu đồ phân phối đơn lẻ theo năm hoặc thể loại.
-- **Hệ gợi ý phim (Content-based Recommendation System):** dùng `overview`, `genres`, `cast`, `directors` kết hợp TF-IDF và độ tương đồng cosine để gợi ý phim tương tự.
+| Notebook công khai | Nội dung | Điểm khác của đồ án |
+| --- | --- | --- |
+| [Movie-Recommender của Vanshtyagi582](https://github.com/Vanshtyagi582/Movie-Recommender/blob/main/main.ipynb) | Ghép dữ liệu với MovieLens để gợi ý phim cho từng người dùng. | Q1 so sánh hai điểm tổng hợp trên cùng tác phẩm. Q2 dự đoán điểm IMDb của tác phẩm, không cá nhân hóa theo người xem. |
+| [Netflix Content Analysis của AhmetEfeAydogdu](https://github.com/AhmetEfeAydogdu/netflix-content-analysis/blob/main/analysis.ipynb) | Phần học máy cũng dự đoán điểm IMDb, có sử dụng điểm, số lượt chấm và mức độ phổ biến trên TMDB. | Q2 chỉ dùng thể loại, thời lượng, ngôn ngữ gốc và năm phát hành. Nhóm kiểm định theo thời gian để đánh giá dự đoán trên phim mới hơn. |
 
-**Điểm khác biệt của nhóm:** nhóm không tái sử dụng mã hay câu hỏi của các notebook trên, mà tập trung kiểm tra chất lượng ghép nối hai nguồn (`id`/`tconst` trùng, giá trị 0/1/2), đặt câu hỏi đối chiếu trực tiếp hai nền tảng IMDb–TMDB có kiểm soát thể loại, bootstrap 95% và kiểm tra độ bền theo ngưỡng lượt chấm; xây dựng bài toán ML dự đoán điểm IMDb chia theo thời gian nghiêm ngặt để tránh rò rỉ dữ liệu; và phân tích thời lượng, doanh thu có kiểm soát giai đoạn và phân tầng ngân sách.
-
-### Các điểm cần kiểm tra trước phân tích
-
-- Kiểm tra trùng toàn bộ bản ghi và trùng `id`/`tconst`, đặc biệt do dữ liệu được kết hợp từ hai nguồn.
-- Kiểm tra giá trị thiếu, kiểu dữ liệu và giá trị bất thường. Không mặc định ngân sách hoặc doanh thu bằng 0 là giá trị thực.
-- Xử lý các cột chứa nhiều giá trị theo định dạng thực tế; tránh đếm lặp phim/doanh thu khi tách thể loại.
-- Xét điểm đánh giá cùng số lượt chấm của từng nền tảng; không trộn lẫn các cặp cột TMDB và IMDb.
-- Với phân tích tài chính, báo cáo số mẫu hợp lệ, phạm vi kết luận và ảnh hưởng của thời gian/lạm phát. Tỷ lệ doanh thu/ngân sách chưa phản ánh lợi nhuận thực vì thiếu các chi phí và khoản phân chia doanh thu khác.
+Q3 và Q4 xét riêng sự thay đổi thời lượng trong từng nhóm và thứ hạng doanh thu khi đã phân tầng theo giai đoạn và ngân sách. Xem thêm [danh mục notebook trên Kaggle](https://www.kaggle.com/datasets/ggtejas/tmdb-imdb-merged-movies-dataset/code).
 
 ## 7. Tổ chức làm việc
 
@@ -123,10 +96,8 @@ Các thành viên cùng đóng góp trên Git và chịu trách nhiệm nắm v�
 
 | Thành viên | MSSV | Câu hỏi phụ trách | Công việc chính |
 | --- | --- | --- | --- |
-| Trần Thuận Khang | 24127054 | Q1, Q2 (ML) | Khám phá dữ liệu, chuẩn hóa module làm sạch `src/data_prep.py`, phân tích so lệch điểm IMDb–TMDB (Q1), xây dựng mô hình dự đoán điểm IMDb (Q2), slides phần Q1–Q2 |
+| Trần Thuận Khang | 24127054 | Q1, Q2 (ML) | Khám phá dữ liệu, chuẩn hóa module làm sạch `src/data_prep.py`, phân tích chênh lệch điểm IMDb–TMDB (Q1), xây dựng mô hình dự đoán điểm IMDb (Q2), slides phần Q1–Q2 |
 | Mai Đăng Khánh | 24127419 | Q3, Q4 | Khám phá biến thời lượng & tài chính, phân tích xu hướng thời lượng 1990–2024 (Q3), phân tích doanh thu theo thể loại & mức ngân sách (Q4), slides phần Q3–Q4 |
-
-Xem [kế hoạch nhóm](doc/planning/PLAN.md) để theo dõi việc tiếp theo, phân công và bàn giao.
 
 ## 8. Cấu trúc repository và cách chạy
 
@@ -136,120 +107,58 @@ MoviesDataset/
 ├── environment.yml
 ├── LLM_USAGE.md
 ├── data/
-│   ├── raw/
-│   │   └── TMDB  IMDB Movies Dataset.csv  # tải riêng, không commit
-│   └── processed/                       # các CSV đã xử lý cho Q1–Q4
-├── src/                                 # các hàm Python dùng chung
+│   ├── raw/                              # đặt CSV tải ở mục 2 tại đây
+│   └── processed/                        # notebook 01 tạo các CSV đã xử lý
+├── src/
 │   ├── __init__.py
-│   └── data_prep.py                     # đọc, làm sạch và xuất các tập Q1–Q4
+│   └── data_prep.py
 ├── notebooks/
-│   ├── 01_collection_exploration.ipynb   # khám phá và xuất các tập dữ liệu
-│   ├── 02_analysis.ipynb                 # phân tích Q1, Q3, Q4 (đọc từ data/raw/)
-│   └── 03_ml_question.ipynb              # dự đoán điểm IMDb (Q2)
-├── slides.pdf                           # bản xuất PDF của slides trình bày
+│   ├── 01_collection_exploration.ipynb
+│   ├── 02_analysis.ipynb
+│   └── 03_ml_question.ipynb
+├── slides.pdf
 └── doc/
     ├── CSC17104_2026_Final_Project.pdf
-    └── planning/
-        ├── PLAN.md
-        └── data-exploration/
-            └── task.md
+    └── QUESTIONS.md
 ```
 
-[Notebook 01](notebooks/01_collection_exploration.ipynb) khám phá dữ liệu gốc (31 cell code, 5 hình) và gọi `src/data_prep.py` để làm sạch, xuất 7 tập CSV vào `data/processed/` (`q1`, `q2_full`, `q2_train`, `q2_validation`, `q2_test`, `q3`, `q4`).
+### Bước 1. Mở thư mục dự án
 
-[Notebook 02](notebooks/02_analysis.ipynb) chạy độc lập khi có CSV gốc trong `data/raw/`. Ô đầu tiên đọc các cột cần thiết và gọi `prepare_question_datasets()` để tạo các mẫu và bảng đếm số dòng qua từng bước lọc cho Q1, Q3, Q4. Notebook xử lý trong bộ nhớ, không đọc hay ghi đè các CSV trong `data/processed/`.
-
-[Notebook 03](notebooks/03_ml_question.ipynb) đọc các tập Q2 có sẵn trong `data/processed/` và có thể chạy ngay sau khi clone repository. Nếu đổi CSV gốc, chạy notebook 01 để tạo lại các tập Q2 trước khi chạy notebook 03.
-
-Notebook 01 tự tìm thư mục gốc repository, giữ nguyên CSV và lưu bảng/biểu đồ trong file `.ipynb`. Khi đã kích hoạt `movies-dataset`, có thể chạy lại toàn bộ bằng:
-
-```bash
-PYTHONNOUSERSITE=1 python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=300 notebooks/01_collection_exploration.ipynb
-```
-
-`PYTHONNOUSERSITE=1` tránh nạp lẫn thư viện Python cài riêng ngoài Conda. Trên PowerShell, đặt `$env:PYTHONNOUSERSITE = '1'` trước rồi chạy lệnh `python -m nbconvert ...` tương tự. Khi mở JupyterLab, có thể dùng `PYTHONNOUSERSITE=1 python -m jupyterlab` và chọn kernel **Python (movies-dataset)**.
-
-### Thiết lập Miniconda trên Ubuntu
-
-Chạy mọi notebook, script Python và ví dụ Python của dự án trong môi trường Conda `movies-dataset` được khai báo ở `environment.yml`. Khi làm việc từ terminal, kích hoạt bằng `conda activate movies-dataset` trước khi chạy Python hoặc mở JupyterLab. Khi tạo hoặc mở notebook trong JupyterLab hay VS Code, chọn kernel **Python (movies-dataset)** trước khi chạy cell.
-
-`environment.yml` ghim phiên bản Python và các thư viện trực tiếp theo nhóm chức năng, có chú thích cho từng package. Bộ thư viện phục vụ dữ liệu bảng, làm sạch, EDA, thống kê, hồi quy/phân loại, cross-validation, Pipeline và diễn giải mô hình. Các mô hình tuyến tính, cây, random forest và gradient boosting đã có trong scikit-learn.
-
-Hai thành viên dùng **Miniconda trên Ubuntu**. Hướng dẫn chính dưới đây dành cho máy Intel/AMD 64-bit (`x86_64`), ví dụ Ubuntu 22.04/24.04. Miniconda có sẵn lệnh `conda`; không cần cài thêm Anaconda hoặc micromamba.
-
-**1. Kiểm tra Miniconda và kiến trúc máy**
-
-```bash
-conda --version
-uname -m
-```
-
-Nếu Bash chưa nhận lệnh `conda`, với Miniconda được cài ở vị trí mặc định:
-
-```bash
-source "$HOME/miniconda3/etc/profile.d/conda.sh"
-conda init bash
-```
-
-Sau đó mở terminal mới. Nếu dùng thư mục cài khác, sửa đường dẫn tương ứng; nếu dùng Zsh, thay `bash` bằng `zsh`. Nếu chưa có Miniconda, xem [hướng dẫn cài trên Linux của Conda](https://docs.conda.io/projects/conda/en/stable/user-guide/install/linux.html).
-
-**2. Mở repository**
-
-Nếu chưa clone:
+Nếu nhận file ZIP, giải nén rồi mở terminal trong thư mục chứa `environment.yml`. Nếu lấy từ GitHub, chạy hai lệnh sau.
 
 ```bash
 git clone https://github.com/tranthuankhang/Movies-Dataset.git MoviesDataset
 cd MoviesDataset
 ```
 
-Nếu đã clone, chỉ cần `cd` vào thư mục đang chứa `README.md` và `environment.yml`. Chạy các lệnh còn lại từ thư mục này.
+### Bước 2. Tạo môi trường Conda
 
-**3. Tạo môi trường dùng chung — chỉ làm một lần trên mỗi máy**
-
-Từ thư mục gốc repository, tạo môi trường bằng `environment.yml` nếu máy chưa có `movies-dataset`.
+Nhóm dùng [Miniconda trên Ubuntu](https://docs.conda.io/projects/conda/en/stable/user-guide/install/linux.html). File [environment.yml](environment.yml) ghim 24 gói trực tiếp, gồm Python 3.11.13, pandas 2.2.3 và scikit-learn 1.6.1. Chỉ cần tạo môi trường và đăng ký kernel một lần.
 
 ```bash
 conda env create -f environment.yml
 conda activate movies-dataset
-```
-
-Nếu đã có môi trường `movies-dataset`, chạy `conda activate movies-dataset` và kiểm tra phiên bản ở bước 5. YAML ghim 24 gói trực tiếp. Conda tự chọn các phụ thuộc gián tiếp và build phù hợp trên từng máy.
-
-**4. Tải dữ liệu và đăng ký kernel**
-
-Tải CSV từ link Google Drive ở mục 2. Đặt tại `data/raw/TMDB  IMDB Movies Dataset.csv` (hai dấu cách giữa TMDB và IMDB). Ví dụ file vừa tải nằm trong `~/Downloads`:
-
-```bash
-mkdir -p data/raw data/processed
-mv "$HOME/Downloads/TMDB  IMDB Movies Dataset.csv" data/raw/
 python -m ipykernel install --user --name movies-dataset --display-name "Python (movies-dataset)"
 ```
 
-Nếu CSV đã nằm đúng chỗ thì bỏ qua lệnh `mv`; điều chỉnh đường dẫn Downloads nếu máy dùng vị trí tải khác.
+### Bước 3. Tải CSV và chạy các notebook
 
-**5. Kiểm tra môi trường và mở JupyterLab**
+[Tải CSV gốc](https://drive.google.com/file/d/1g1Wy1l1x1INs0JDn8SZuHJy1GsFj5O8D/view?usp=sharing), đặt đúng đường dẫn ở [mục 2](#2-tải-dữ-liệu) và chạy `jupyter lab` trong môi trường `movies-dataset`. Mở từng notebook theo thứ tự dưới đây, chọn kernel **Python (movies-dataset)** rồi chọn **Run → Run All Cells**. Đợi mỗi notebook chạy xong trước khi mở notebook tiếp theo.
 
-```bash
-python --version
-python -c "import numpy, pandas, scipy, sklearn, matplotlib, seaborn, statsmodels, pyarrow, imblearn; print('Import OK'); print('pandas:', pandas.__version__); print('scikit-learn:', sklearn.__version__)"
-conda list
-jupyter lab
-```
+| Thứ tự | Đầu vào | Kết quả |
+| --- | --- | --- |
+| [01 · Thu thập và khám phá](notebooks/01_collection_exploration.ipynb) | CSV gốc | Khám phá dữ liệu và tạo hoặc ghi đè 7 CSV trong `data/processed/`. Giữ nguyên CSV gốc. |
+| [02 · Phân tích Q1, Q3 và Q4](notebooks/02_analysis.ipynb) | CSV gốc | Tạo mẫu và bảng đếm trong bộ nhớ bằng [quy trình dùng chung](src/data_prep.py). Có thể chạy độc lập. |
+| [03 · Học máy cho Q2](notebooks/03_ml_question.ipynb) | Ba CSV `q2_imdb_rating_prediction_train.csv`, `q2_imdb_rating_prediction_validation.csv` và `q2_imdb_rating_prediction_test.csv` trong `data/processed/` | Huấn luyện, kiểm định theo năm và so sánh sai số dự đoán. Nếu chưa có ba file hoặc đã thay CSV gốc, chạy lại 01 trước. |
 
-Python cần là **3.11.13**, pandas **2.2.3** và scikit-learn **1.6.1**. Trong JupyterLab hoặc VS Code, chọn kernel **Python (movies-dataset)**. Ví dụ đọc dữ liệu ở mục 2 giả định thư mục làm việc là gốc repository; nếu chạy từ `notebooks/`, điều chỉnh đường dẫn về `../data/raw/`. Để xem toàn bộ quy trình, chạy theo thứ tự **01 → 02 → 03**. Nếu chỉ phân tích Q1, Q3 và Q4, có thể chạy thẳng **02** sau khi tải CSV gốc.
-
-**6. Những lần làm việc tiếp theo**
-
-Mở terminal tại thư mục repository rồi chạy:
+Có thể chạy cả ba từ terminal thay cho JupyterLab. Lệnh sau lưu bản chạy mới trong `runs/` và giữ nguyên các file `.ipynb` gốc.
 
 ```bash
 conda activate movies-dataset
-jupyter lab
+python -m nbconvert --to notebook --execute --ExecutePreprocessor.kernel_name=movies-dataset --ExecutePreprocessor.timeout=1200 --output-dir=runs notebooks/01_collection_exploration.ipynb notebooks/02_analysis.ipynb notebooks/03_ml_question.ipynb
 ```
 
-Kết thúc Jupyter bằng `Ctrl+C` trong terminal; thoát môi trường bằng `conda deactivate`.
-
-Khi nhóm thống nhất đổi thư viện, cập nhật phiên bản trong `environment.yml` và dùng `conda env update -n movies-dataset -f environment.yml` để áp dụng trên mỗi máy. Dùng cùng bản CSV, quy tắc chia dữ liệu và giá trị `random_state` để kết quả có thể tái lập. Duy trì nhật ký sử dụng LLM trong `LLM_USAGE.md`.
+Kết quả đối chiếu với bản v578 gồm 77.674 phim ở Q1, 407.278 tác phẩm ở Q2 (309.443 train, 53.924 validation, 43.911 test), 209.322 tác phẩm có thể loại ở Q3 và 8.049 tác phẩm ở Q4.
 
 ## 9. Tổng kết và Reflection
 
@@ -266,7 +175,7 @@ Khi nhóm thống nhất đổi thư viện, cập nhật phiên bản trong `en
 
 - **Về dữ liệu:**
   - Bộ CSV ghép thiếu cột `titleType` của IMDb nên không tách rạch ròi được phim điện ảnh chiếu rạp với phim ngắn, phim tài liệu ngắn hay tác phẩm truyền hình.
-  - Dữ liệu tài chính (`budget`, `revenue`) chỉ dương đồng thời ở **1,81%** tổng số dòng (8.049 tác phẩm), trong đó **72,68%** có ngôn ngữ gốc tiếng Anh (`en`), đồng thời chưa xác minh được đồng tiền theo từng dòng, phạm vi thị trường doanh thu và chưa điều chỉnh lạm phát; thiếu chi phí phát hành/chia sẻ phòng vé nên không suy ra lợi nhuận thực.
+  - Có **10.425 dòng** có cả ngân sách và doanh thu dương. Sau khi áp dụng thêm các điều kiện về mã, trạng thái, năm phát hành và thể loại, mẫu Q4 còn **8.049 tác phẩm (1,81% CSV)**, trong đó **72,68%** có ngôn ngữ gốc tiếng Anh. CSV thiếu thông tin về đồng tiền và phạm vi thị trường của từng phim. Doanh thu chưa điều chỉnh lạm phát và không đủ để suy ra lợi nhuận.
   - Điểm và số lượt chấm chỉ là ảnh chụp tại một thời điểm (snapshot), không có lịch sử biến động theo thời gian hay thông tin nhóm người chấm.
 - **Về phương pháp:**
   - Với dữ liệu đa nhãn (`genres`), một tác phẩm góp mặt ở nhiều nhóm thể loại nên các nhóm có phần phim giao nhau.
@@ -282,8 +191,6 @@ Khi nhóm thống nhất đổi thư viện, cập nhật phiên bản trong `en
 ### 9.4. Reflection cá nhân (Individual reflection)
 
 #### Trần Thuận Khang (`24127054` — phụ trách Q1, Q2)
-
-> *(Khang đọc lại và chỉnh sửa lại bằng lời văn của mình trước khi nộp bài.)*
 
 - **Khó khăn gặp phải và cách vượt qua:**
   - *Dữ liệu thực tế nhiễu và nặng (~282 MB):* Gặp tình trạng trùng mã `id`/`tconst` (một mã IMDb nối nhiều mã TMDB) và các giá trị `0`, `1`, `2` không rõ nghĩa ở thời lượng, tài chính. Cách xử lý là kiểm tra độ nhất quán theo từng khóa, đối chiếu thủ công một số phim thực tế với nguồn ngoài, rồi tách quy chuẩn làm sạch dùng chung vào `src/data_prep.py` và xuất các tập sạch trong `data/processed/`.
