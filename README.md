@@ -30,7 +30,7 @@ Theo mô tả của người đăng, bộ dữ liệu kết hợp metadata TMDB 
 echo 'f1c78500acd6a953492bdaa2413015b54baa082a213628e8ecd96be4e5dfe5f4  data/raw/TMDB  IMDB Movies Dataset.csv' | sha256sum -c -
 ```
 
-CSV gốc có 443.656 dòng dữ liệu và 29 cột. Notebook 01 tạo lại bảy file CSV trong `data/processed/`. Cách thiết lập môi trường và thứ tự chạy nằm ở [mục 8](#8-cấu-trúc-repository-và-cách-chạy).
+CSV gốc có 443.656 dòng dữ liệu và 29 cột. `01_collection_exploration.ipynb` tạo lại bảy file CSV trong `data/processed/`. Cách thiết lập môi trường và thứ tự chạy nằm ở [mục 8](#8-cấu-trúc-repository-và-cách-chạy).
 
 ## 3. Giấy phép và mục đích sử dụng
 
@@ -40,7 +40,7 @@ Kaggle công bố bộ dữ liệu dưới giấy phép **[Creative Commons Attr
 - **Phi thương mại:** không sử dụng cho mục đích thương mại.
 - **Chia sẻ tương tự:** nếu phân phối bản dữ liệu đã chỉnh sửa, áp dụng cùng giấy phép hoặc giấy phép tương thích theo điều khoản CC.
 
-Nguồn trích dẫn: **ggtejas, TMDB + IMDB Merged Movies Dataset, Kaggle**; dữ liệu TMDB do **asaniczka** cung cấp trên Kaggle và dữ liệu IMDb từ **IMDb Non-Commercial Datasets**. Nhóm sử dụng file tải về làm dữ liệu đầu vào; các bước làm sạch được mô tả trong [notebook 01](notebooks/01_collection_exploration.ipynb).
+Nguồn trích dẫn: **ggtejas, TMDB + IMDB Merged Movies Dataset, Kaggle**; dữ liệu TMDB do **asaniczka** cung cấp trên Kaggle và dữ liệu IMDb từ **IMDb Non-Commercial Datasets**. Nhóm sử dụng file tải về làm dữ liệu đầu vào; các bước làm sạch được mô tả trong [01_collection_exploration.ipynb](notebooks/01_collection_exploration.ipynb).
 
 Do dữ liệu được kết hợp từ nhiều nguồn, cần đồng thời lưu ý [điều kiện sử dụng dữ liệu IMDb](https://developer.imdb.com/non-commercial-datasets/) và [TMDB](https://developer.themoviedb.org/docs/faq). Nhãn giấy phép của bản tổng hợp không thay thế các điều kiện của nguồn gốc. Đồ án sử dụng dữ liệu cho phân tích học thuật phi thương mại và ghi rõ nguồn.
 
@@ -66,7 +66,7 @@ Do dữ liệu được kết hợp từ nhiều nguồn, cần đồng thời l
 
 Chủ đề phim ảnh gần gũi và có nhiều câu hỏi thực tế để khám phá. Bộ dữ liệu có đủ quy mô yêu cầu, nhiều loại thuộc tính và đánh giá từ hai nền tảng, giúp nhóm nghiên cứu cả doanh thu lẫn sự đón nhận của khán giả. Các thông tin về thể loại, thời gian phát hành và người tham gia sản xuất còn hỗ trợ phân tích theo nhóm.
 
-[Notebook 01](notebooks/01_collection_exploration.ipynb) trình bày cách thu thập dữ liệu, các vấn đề về chất lượng và quy tắc chọn mẫu theo từng câu hỏi.
+[01_collection_exploration.ipynb](notebooks/01_collection_exploration.ipynb) trình bày cách thu thập dữ liệu, các vấn đề về chất lượng và quy tắc chọn mẫu theo từng câu hỏi.
 
 ## 6. Câu hỏi phân tích và kết quả chính
 
@@ -77,7 +77,7 @@ Chủ đề phim ảnh gần gũi và có nhiều câu hỏi thực tế để k
 | Q3. Phim có ngày càng dài hơn không? | **Mai Đăng Khánh** (Non-ML: D2, D4, D5, D6). Theo dõi thời lượng trung vị 1990–2024 trên 209.322 tác phẩm, kiểm soát theo thể loại và ngôn ngữ, bootstrap 95% và kiểm tra mốc ≥ 60 phút. | Trung vị giảm từ **91 phút** (1990–1999) xuống **86 phút** (2010–2019) rồi lên **88 phút** (2020–2024) — chênh **−3 phút** (95% CI: `[−4; −3]`). **13/19 thể loại** giảm; ngược lại phim tài liệu tăng **+20 phút** (60 → 80 phút) và phim tiếng Nhật tăng **+15,5 phút**. |
 | Q4. Cùng mức ngân sách, thể loại phim nào thường có doanh thu cao hơn? | **Mai Đăng Khánh** (Non-ML: D4, D5, D6). So doanh thu trung vị theo 3 mức ngân sách trong 4 giai đoạn trên 8.049 tác phẩm, bootstrap 95% so với *Drama* và thử đổi cách chia/lọc cực trị. | Với ngân sách **cao**, *Adventure* là thể loại duy nhất vào top 3 ở cả 4 giai đoạn (giai đoạn 2010–2019: *Sci-Fi* 286,15 triệu, *Adventure* 268,43 triệu đơn vị CSV). Ở mức **vừa**, *Horror* dẫn đầu từ 2010 trở đi. Lưu ý: mẫu chỉ chiếm 1,81% CSV và 72,68% là phim tiếng Anh. |
 
-Xem phân tích Q1, Q3 và Q4 trong [notebook 02](notebooks/02_analysis.ipynb) và mô hình dự đoán cho Q2 trong [notebook 03](notebooks/03_ml_question.ipynb). Nhóm có **3 câu non-ML và 1 câu ML**, mỗi người phụ trách **2 câu**. Các câu non-ML phủ **5/6 tiêu chí chiều sâu (D2–D6)**, mỗi câu đáp ứng ít nhất 3 tiêu chí.
+Xem phân tích Q1, Q3 và Q4 trong [02_analysis.ipynb](notebooks/02_analysis.ipynb) và mô hình dự đoán cho Q2 trong [03_ml_question.ipynb](notebooks/03_ml_question.ipynb). Nhóm có **3 câu non-ML và 1 câu ML**, mỗi người phụ trách **2 câu**. Các câu non-ML phủ **5/6 tiêu chí chiều sâu (D2–D6)**, mỗi câu đáp ứng ít nhất 3 tiêu chí.
 
 ### Các notebook công khai liên quan và điểm khác biệt của nhóm
 
@@ -107,7 +107,7 @@ MoviesDataset/
 ├── environment.yml
 ├── LLM_USAGE.md
 ├── data/
-│   ├── raw/                              # đặt CSV tải ở mục 2 tại đây
+│   ├── raw/                              # đặt CSV gốc tại đây
 │   └── processed/                        # ZIP có sẵn 3 CSV của Q2
 ├── src/
 │   ├── __init__.py
@@ -119,7 +119,7 @@ MoviesDataset/
 └── slides.pdf
 ```
 
-Bản ZIP có sẵn ba tập train, validation và test của Q2 nên có thể chạy riêng notebook 03 ngay sau khi thiết lập môi trường. Để chạy notebook 01 và 02, tải [CSV gốc](#2-tải-dữ-liệu) rồi đặt vào `data/raw/`.
+Bản ZIP có sẵn ba tập train, validation và test của Q2 nên có thể chạy riêng `03_ml_question.ipynb` ngay sau khi thiết lập môi trường. Để chạy `01_collection_exploration.ipynb` và `02_analysis.ipynb`, tải [CSV gốc](#2-tải-dữ-liệu) rồi đặt vào `data/raw/`.
 
 ### Bước 1. Mở thư mục dự án
 
@@ -144,11 +144,11 @@ python -m ipykernel install --user --name movies-dataset --display-name "Python 
 
 [Tải CSV gốc](https://drive.google.com/file/d/1g1Wy1l1x1INs0JDn8SZuHJy1GsFj5O8D/view?usp=sharing), đặt đúng đường dẫn ở [mục 2](#2-tải-dữ-liệu) và chạy `jupyter lab` trong môi trường `movies-dataset`. Mở từng notebook theo thứ tự dưới đây, chọn kernel **Python (movies-dataset)** rồi chọn **Run → Run All Cells**. Đợi mỗi notebook chạy xong trước khi mở notebook tiếp theo.
 
-| Thứ tự | Đầu vào | Kết quả |
+| Tên file theo thứ tự chạy | Đầu vào | Kết quả |
 | --- | --- | --- |
-| [01 · Thu thập và khám phá](notebooks/01_collection_exploration.ipynb) | CSV gốc | Khám phá dữ liệu và tạo hoặc ghi đè 7 CSV trong `data/processed/`. Giữ nguyên CSV gốc. |
-| [02 · Phân tích Q1, Q3 và Q4](notebooks/02_analysis.ipynb) | CSV gốc | Tạo mẫu và bảng đếm trong bộ nhớ bằng [quy trình dùng chung](src/data_prep.py). Có thể chạy độc lập. |
-| [03 · Học máy cho Q2](notebooks/03_ml_question.ipynb) | Ba CSV `q2_imdb_rating_prediction_train.csv`, `q2_imdb_rating_prediction_validation.csv` và `q2_imdb_rating_prediction_test.csv` trong `data/processed/` | Huấn luyện, kiểm định theo năm và so sánh sai số dự đoán. Nếu thiếu bất kỳ tập nào, notebook 03 tự tạo lại cả 7 CSV từ CSV gốc. Nếu thay CSV gốc khi đã có đủ ba tập, chạy lại notebook 01 trước để cập nhật dữ liệu. |
+| [01_collection_exploration.ipynb](notebooks/01_collection_exploration.ipynb) | CSV gốc | Khám phá dữ liệu và tạo hoặc ghi đè 7 CSV trong `data/processed/`. Giữ nguyên CSV gốc. |
+| [02_analysis.ipynb](notebooks/02_analysis.ipynb) | CSV gốc | Phân tích Q1, Q3 và Q4. Tạo mẫu và bảng đếm trong bộ nhớ bằng [quy trình dùng chung](src/data_prep.py). Có thể chạy độc lập. |
+| [03_ml_question.ipynb](notebooks/03_ml_question.ipynb) | Ba CSV `q2_imdb_rating_prediction_train.csv`, `q2_imdb_rating_prediction_validation.csv` và `q2_imdb_rating_prediction_test.csv` trong `data/processed/` | Huấn luyện mô hình cho Q2, kiểm định theo năm và so sánh sai số dự đoán. Nếu thiếu bất kỳ tập nào, `03_ml_question.ipynb` tự tạo lại cả 7 CSV từ CSV gốc. Nếu thay CSV gốc khi đã có đủ ba tập, chạy lại `01_collection_exploration.ipynb` trước để cập nhật dữ liệu. |
 
 Có thể chạy cả ba từ terminal thay cho JupyterLab. Lệnh sau lưu bản chạy mới trong `runs/` và giữ nguyên các file `.ipynb` gốc.
 
